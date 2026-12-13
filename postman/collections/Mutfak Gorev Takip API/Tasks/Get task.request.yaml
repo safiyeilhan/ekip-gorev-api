@@ -1,0 +1,5 @@
+$kind: http-request
+description: Gorevi id ile getirir.
+url: "{{baseUrl}}/api/tasks/{{taskId}}"
+method: GET
+order: 2000

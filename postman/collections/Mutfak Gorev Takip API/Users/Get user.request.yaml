@@ -1,0 +1,5 @@
+$kind: http-request
+description: Ayni filtre, yol parametresi ile tek kayit doner.
+url: "{{baseUrl}}/api/users/"
+method: GET
+order: 3000

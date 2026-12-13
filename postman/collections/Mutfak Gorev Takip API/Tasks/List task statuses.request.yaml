@@ -1,0 +1,5 @@
+$kind: http-request
+description: "Gecerli gorev durumlarini listeler: bekleniyor, hazirlaniyor, yapildi."
+url: "{{baseUrl}}/api/tasks/statuses"
+method: GET
+order: 1100

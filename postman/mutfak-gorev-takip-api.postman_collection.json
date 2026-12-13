@@ -1,0 +1,266 @@
+{
+  "info": {
+    "_postman_id": "b7e4c1a2-6f08-4d3e-9a15-0a1b2c3d4e5f",
+    "name": "Mutfak Gorev Takip API",
+    "description": "Once `npm start` ile sunucuyu calistirin. Durumlar Postman istekleriyle kullanilir.\n\nGorev durumlari: bekleniyor (Bekleniyor), hazirlaniyor (Hazirlaniyor), yapildi (Yapildi).\nList task statuses durumlari listeler, Task board gorevleri duruma gore gruplar, Filter tasks by status secilen durumu getirir.\n\nUsers: kullanici ekle, sil ve id ile filtrele.\nAssignments: gorev ata, kullanicinin gorevlerini listele, atamayi geri al.\n\nAdd user, olusan id degerini createdUserId degiskenine yazar. Assign, Unassign ve Delete user bu degiskeni kullanir. Ornek kullaniciyi silmemek icin once Add user calistirin.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "taskId",
+      "value": "5"
+    },
+    {
+      "key": "userId",
+      "value": "2"
+    },
+    {
+      "key": "createdUserId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Add user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const body = pm.response.json();",
+                  "  if (body.data && body.data.id) {",
+                  "    pm.collectionVariables.set('createdUserId', String(body.data.id));",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kerem\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/users",
+            "description": "addUser. name zorunludur."
+          }
+        },
+        {
+          "name": "Filter user by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users?id={{userId}}",
+            "description": "filterUsersById. Ornek kullanici Ayse, id 2."
+          }
+        },
+        {
+          "name": "Get user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/{{userId}}",
+            "description": "Ayni filtre, yol parametresi ile tek kayit doner."
+          }
+        },
+        {
+          "name": "Delete user",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/{{createdUserId}}",
+            "description": "deleteUser. Add user sonrasi olusan kaydi siler. Atamalari da kaldirir."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assignments",
+      "item": [
+        {
+          "name": "Assign task to user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"taskId\": {{taskId}},\n  \"userId\": {{createdUserId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/task-users",
+            "description": "assignTaskToUser. Gorev ve kullanici kayitli olmalidir."
+          }
+        },
+        {
+          "name": "List tasks by user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/{{userId}}/tasks",
+            "description": "listTasksByUser. Secilen kullaniciya atanmis gorevleri listeler."
+          }
+        },
+        {
+          "name": "Unassign task",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/task-users/{{taskId}}/{{createdUserId}}",
+            "description": "unassignTask. Atanmis gorevi kullanicidan geri alir. Gorev kaydi silinmez."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "List tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks",
+            "description": "Tum gorevleri listeler."
+          }
+        },
+        {
+          "name": "List task statuses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks/statuses",
+            "description": "Gecerli gorev durumlarini listeler: bekleniyor, hazirlaniyor, yapildi."
+          }
+        },
+        {
+          "name": "Task board",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks/board",
+            "description": "Gorevleri duruma gore gruplar. Postman istegi."
+          }
+        },
+        {
+          "name": "Filter tasks by status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks?status=hazirlaniyor",
+            "description": "Yalnizca secilen durumdaki gorevleri getirir."
+          }
+        },
+        {
+          "name": "Get task",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+            "description": "Gorevi id ile getirir."
+          }
+        },
+        {
+          "name": "Create task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const body = pm.response.json();",
+                  "  if (body.data && body.data.id) {",
+                  "    pm.collectionVariables.set('taskId', String(body.data.id));",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Ezogelin corbasi yap\",\n  \"description\": \"Kirmizi mercimek, bulgur ve nane ile corbayi kaynat.\",\n  \"assignee\": \"Ayse\",\n  \"status\": \"bekleniyor\",\n  \"priority\": \"medium\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/tasks",
+            "description": "Yeni gorev ekler."
+          }
+        },
+        {
+          "name": "Update task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"hazirlaniyor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+            "description": "Gorevi gunceller."
+          }
+        },
+        {
+          "name": "Delete task",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+            "description": "Gorevi siler. Create task sonrasi olusan kaydi siler."
+          }
+        }
+      ]
+    }
+  ]
+}

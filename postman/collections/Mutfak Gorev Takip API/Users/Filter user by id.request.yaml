@@ -1,0 +1,7 @@
+$kind: http-request
+description: filterUsersById. Ornek kullanici Ayse, id 2.
+url: "{{baseUrl}}/api/users?id={{userId}}"
+method: GET
+queryParams:
+  id: "{{userId}}"
+order: 2000

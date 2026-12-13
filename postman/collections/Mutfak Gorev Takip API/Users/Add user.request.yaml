@@ -1,0 +1,23 @@
+$kind: http-request
+description: addUser. name zorunludur.
+url: "{{baseUrl}}/api/users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Kerem"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 201) {
+        const body = pm.response.json();
+        if (body.data && body.data.id) {
+          pm.collectionVariables.set('createdUserId', String(body.data.id));
+        }
+      }
+    language: text/javascript
+order: 1000

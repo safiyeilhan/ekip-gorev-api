@@ -1,0 +1,15 @@
+# Use this workspace to collaborate
+workspace:
+  id: ddf313fe-dcc3-4ed4-82bc-f16a12ed648b
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Mutfak Gorev Takip API: ef6a3b80-c1c5-4383-a841-e43411125cc0
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

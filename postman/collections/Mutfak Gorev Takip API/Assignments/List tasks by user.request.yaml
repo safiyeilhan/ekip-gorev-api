@@ -1,0 +1,5 @@
+$kind: http-request
+description: listTasksByUser. Secilen kullaniciya atanmis gorevleri listeler.
+url: "{{baseUrl}}/api/users/{{userId}}/tasks"
+method: GET
+order: 2000

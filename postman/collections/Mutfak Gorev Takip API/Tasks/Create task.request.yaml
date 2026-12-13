@@ -1,0 +1,27 @@
+$kind: http-request
+description: Yeni gorev ekler.
+url: "{{baseUrl}}/api/tasks"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Ezogelin corbasi yap",
+      "description": "Kirmizi mercimek, bulgur ve nane ile corbayi kaynat.",
+      "assignee": "Ayse",
+      "status": "bekleniyor",
+      "priority": "medium"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 201) {
+        const body = pm.response.json();
+        if (body.data && body.data.id) {
+          pm.collectionVariables.set('taskId', String(body.data.id));
+        }
+      }
+    language: text/javascript
+order: 3000

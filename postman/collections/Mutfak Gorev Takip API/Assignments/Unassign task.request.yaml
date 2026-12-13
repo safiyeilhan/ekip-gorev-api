@@ -1,0 +1,5 @@
+$kind: http-request
+description: unassignTask. Atanmis gorevi kullanicidan geri alir. Gorev kaydi silinmez.
+url: "{{baseUrl}}/api/task-users/{{taskId}}/{{createdUserId}}"
+method: DELETE
+order: 3000

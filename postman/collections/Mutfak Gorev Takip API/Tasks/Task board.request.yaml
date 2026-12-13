@@ -1,0 +1,5 @@
+$kind: http-request
+description: Gorevleri duruma gore gruplar. Postman istegi.
+url: "{{baseUrl}}/api/tasks/board"
+method: GET
+order: 1200

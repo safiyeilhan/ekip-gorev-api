@@ -1,0 +1,5 @@
+$kind: http-request
+description: Gorevi siler. Create task sonrasi olusan kaydi siler.
+url: "{{baseUrl}}/api/tasks/{{taskId}}"
+method: DELETE
+order: 5000

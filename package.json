@@ -1,0 +1,14 @@
+{
+  "name": "ekip-gorev-api",
+  "version": "1.0.0",
+  "description": "Kucuk ekip gorev takip sistemi REST API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "title": "Mercimek corbasi yap",
+    "description": "Sogan, havuc ve patatesi dograyip mercimekle kaynat.",
+    "assignee": "Ayse",
+    "status": "hazirlaniyor",
+    "priority": "high",
+    "createdAt": "2026-12-05T11:10:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Firinda sebzeli tavuk hazirla",
+    "description": "Tavuk parcalarini baharatlayip biber ve domatesle tepsiye diz.",
+    "assignee": "Mehmet",
+    "status": "hazirlaniyor",
+    "priority": "high",
+    "createdAt": "2026-12-05T11:25:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Mevsim salatasi ve cacik cikart",
+    "description": "Yesillikleri yikayip dogra, sarimsakli yogurdu kaselere paylastir.",
+    "assignee": "Zeynep",
+    "status": "yapildi",
+    "priority": "low",
+    "createdAt": "2026-12-05T11:40:00.000Z"
+  },
+  {
+    "id": 4,
+    "title": "Izgara kofte pisir",
+    "description": "Kofte harcini yogurup izgarada her iki yuzunu de pisir.",
+    "assignee": "Ali",
+    "status": "bekleniyor",
+    "priority": "medium",
+    "createdAt": "2026-12-05T11:50:00.000Z"
+  },
+  {
+    "id": 5,
+    "title": "Sebzeli bulgur pilavi yap",
+    "description": "Bulguru yikayip tereyaginda kavur, domates ve biberle et suyunda pisir.",
+    "assignee": "Kerem",
+    "status": "bekleniyor",
+    "priority": "medium",
+    "createdAt": "2026-12-05T11:55:00.000Z"
+  },
+  {
+    "id": 6,
+    "title": "Firin sutlac hazirla",
+    "description": "Sut, pirinc ve sekeri pisirip kaselere paylastir, firinda ustunu kizart.",
+    "assignee": "Elif",
+    "status": "yapildi",
+    "priority": "low",
+    "createdAt": "2026-12-05T12:05:00.000Z"
+  },
+  {
+    "id": 7,
+    "title": "Ezogelin corbasi yap",
+    "description": "Kirmizi mercimek, bulgur ve nane ile corbayi kaynat.",
+    "assignee": "Ayse",
+    "status": "bekleniyor",
+    "priority": "medium",
+    "createdAt": "2026-12-05T18:00:28.838Z"
+  }
+]

@@ -1,0 +1,5 @@
+$kind: http-request
+description: deleteUser. Add user sonrasi olusan kaydi siler. Atamalari da kaldirir.
+url: "{{baseUrl}}/api/users/{{createdUserId}}"
+method: DELETE
+order: 4000

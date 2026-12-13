@@ -1,0 +1,14 @@
+$kind: http-request
+description: assignTaskToUser. Gorev ve kullanici kayitli olmalidir.
+url: "{{baseUrl}}/api/task-users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "taskId": {{taskId}},
+      "userId": {{createdUserId}}
+    }
+order: 1000

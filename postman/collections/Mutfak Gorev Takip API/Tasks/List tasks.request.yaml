@@ -1,0 +1,5 @@
+$kind: http-request
+description: Tum gorevleri listeler.
+url: "{{baseUrl}}/api/tasks"
+method: GET
+order: 1000

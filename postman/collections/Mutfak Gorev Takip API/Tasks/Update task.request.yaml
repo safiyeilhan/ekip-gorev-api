@@ -1,0 +1,13 @@
+$kind: http-request
+description: Gorevi gunceller.
+url: "{{baseUrl}}/api/tasks/{{taskId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "hazirlaniyor"
+    }
+order: 4000

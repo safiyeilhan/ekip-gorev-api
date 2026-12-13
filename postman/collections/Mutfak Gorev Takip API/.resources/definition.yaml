@@ -1,0 +1,16 @@
+$kind: collection
+description: |-
+  Once `npm start` ile sunucuyu calistirin. Durumlar Postman istekleriyle kullanilir.
+
+  Gorev durumlari: bekleniyor (Bekleniyor), hazirlaniyor (Hazirlaniyor), yapildi (Yapildi).
+  List task statuses durumlari listeler, Task board gorevleri duruma gore gruplar, Filter tasks by status secilen durumu getirir.
+
+  Users: kullanici ekle, sil ve id ile filtrele.
+  Assignments: gorev ata, kullanicinin gorevlerini listele, atamayi geri al.
+
+  Add user, olusan id degerini createdUserId degiskenine yazar. Assign, Unassign ve Delete user bu degiskeni kullanir. Ornek kullaniciyi silmemek icin once Add user calistirin.
+variables:
+  baseUrl: http://localhost:3000
+  taskId: "5"
+  userId: "2"
+  createdUserId: ""
